@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Placement Readiness & Career Guidance System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .code-block {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-wide">PlacementAI</span>
+                        <span class="text-xs bg-blue-500 text-white px-2 py-0.5 rounded-full ml-2 font-medium">v2.4 ML</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-1 text-sm font-medium">
+                    <button onclick="switchTab('dashboard')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-blue-400" id="btn-dashboard">
+                        <i class="fa-solid fa-chart-line mr-1"></i> Dashboard
+                    </button>
+                    <button onclick="switchTab('student-form')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-student-form">
+                        <i class="fa-solid fa-user-pen mr-1"></i> Student Assessment
+                    </button>
+                    <button onclick="switchTab('skills-careers')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-skills-careers">
+                        <i class="fa-solid fa-bullseye mr-1"></i> Skill Gap & Careers
+                    </button>
+                    <button onclick="switchTab('companies')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-companies">
+                        <i class="fa-solid fa-building mr-1"></i> Companies
+                    </button>
+                    <button onclick="switchTab('roadmap')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-roadmap">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> 30-Day Roadmap
+                    </button>
+                    <button onclick="switchTab('resume')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-resume">
+                        <i class="fa-solid fa-file-contract mr-1"></i> ATS Resume Analyzer
+                    </button>
+                    <button onclick="switchTab('admin')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300" id="btn-admin">
+                        <i class="fa-solid fa-sliders mr-1"></i> Admin & ML
+                    </button>
+                    <button onclick="switchTab('codebase')" class="nav-btn px-3 py-2 rounded-md hover:bg-slate-800 text-emerald-400 font-semibold" id="btn-codebase">
+                        <i class="fa-solid fa-code mr-1"></i> Flask Code
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <span id="user-badge" class="text-xs bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <i class="fa-solid fa-circle text-emerald-400 text-[10px]"></i> Active Student: <strong class="text-white">Alex Morgan</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================= TAB 1: OVERVIEW DASHBOARD ================= -->
+        <section id="tab-dashboard" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs px-3 py-1 rounded-full mb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ML-Powered Career Guidance Engine
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">AI Placement Readiness & Skill Optimization Platform</h1>
+                    <p class="mt-2 text-slate-300 text-sm sm:text-base">
+                        Analyze your readiness score, evaluate company-specific cutoffs, generate personalized 30-day learning roadmaps, and optimize your resume for ATS screening.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <button onclick="switchTab('student-form')" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg shadow-lg transition text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Run Assessment Now
+                        </button>
+                        <button onclick="switchTab('codebase')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium px-4 py-2.5 rounded-lg transition text-sm flex items-center gap-2">
+                            <i class="fa-brands fa-python text-amber-400"></i> View Python Backend Code
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-0 bottom-0 top-0 hidden lg:block opacity-10 pointer-events-none p-6">
+                    <i class="fa-solid fa-brain text-[240px] text-white"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Key Metrics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="glass-card rounded-xl p-5 shadow-sm border-l-4 border-blue-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Placement Probability</p>
+                            <h3 class="text-3xl font-bold text-slate-800 mt-1" id="dash-prob-text">84.5%</h3>
+                            <span class="inline-block mt-2 text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                                High Chance (<span id="dash-model-used">Random Forest</span>)
+                            </span>
+                        </div>
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                            <i class="fa-solid fa-chart-pie text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 shadow-sm border-l-4 border-emerald-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Readiness Score</p>
+                            <h3 class="text-3xl font-bold text-slate-800 mt-1" id="dash-score-text">82 / 100</h3>
+                            <span class="inline-block mt-2 text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                                Tier 1 Target Ready
+                            </span>
+                        </div>
+                        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+                            <i class="fa-solid fa-gauge-high text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 shadow-sm border-l-4 border-amber-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">ATS Resume Score</p>
+                            <h3 class="text-3xl font-bold text-slate-800 mt-1" id="dash-ats-text">78%</h3>
+                            <span class="inline-block mt-2 text-xs font-medium text-amber-600 bg-amber-50 px-2 py-0.5 rounded">
+                                3 Keywords Missing
+                            </span>
+                        </div>
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-xl">
+                            <i class="fa-solid fa-file-invoice text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 shadow-sm border-l-4 border-purple-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Eligible Companies</p>
+                            <h3 class="text-3xl font-bold text-slate-800 mt-1" id="dash-company-count">6 / 8</h3>
+                            <span class="inline-block mt-2 text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
+                                Zoho, TCS, Infosys...
+                            </span>
+                        </div>
+                        <div class="p-3 bg-purple-50 text-purple-600 rounded-xl">
+                            <i class="fa-solid fa-building-circle-check text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Analytics Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Skill Radar Chart -->
+                <div class="glass-card rounded-xl p-5 shadow-sm lg:col-span-1">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-spider text-blue-600"></i> Competency Radar
+                        </h3>
+                        <span class="text-xs text-slate-400">Current vs Benchmark</span>
+                    </div>
+                    <div class="h-64 relative">
+                        <canvas id="skillRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Placement Probability Predictor & Factor Analysis -->
+                <div class="glass-card rounded-xl p-5 shadow-sm lg:col-span-2">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-indigo-600"></i> Feature Weight Analysis & Placement Drivers
+                        </h3>
+                        <span class="text-xs text-slate-500 font-medium bg-slate-100 px-2 py-1 rounded">Model Confidence: 91.2%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">
+                        Impact of individual student metrics on the Machine Learning placement prediction engine.
+                    </p>
+
+                    <div class="space-y-3" id="feature-progress-bars">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition cursor-pointer" onclick="switchTab('skills-careers')">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-100 text-blue-700 p-3 rounded-lg"><i class="fa-solid fa-bullseye text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Target Role Gap Analysis</h4>
+                            <p class="text-xs text-slate-500">View missing competencies for Full Stack & Data roles</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition cursor-pointer" onclick="switchTab('roadmap')">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 text-emerald-700 p-3 rounded-lg"><i class="fa-solid fa-calendar-check text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">30-Day Learning Plan</h4>
+                            <p class="text-xs text-slate-500">Weekly milestones personalized to weak topics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition cursor-pointer" onclick="switchTab('companies')">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-purple-100 text-purple-700 p-3 rounded-lg"><i class="fa-solid fa-building-user text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Company Eligibility Check</h4>
+                            <p class="text-xs text-slate-500">Compare CGPA & skill rules across 8 tech recruiters</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: STUDENT ASSESSMENT FORM ================= -->
+        <section id="tab-student-form" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Student Placement Assessment Form</h2>
+                        <p class="text-xs text-slate-500">Input academic records, skill levels (1-10), and practical project history to feed the AI prediction engine.</p>
+                    </div>
+                    <button onclick="loadSampleData()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded border border-slate-300">
+                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Fill High Performer Demo Data
+                    </button>
+                </div>
+
+                <form id="placement-form" onsubmit="calculatePlacement(event)" class="space-y-6">
+                    <!-- Academic Details -->
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-blue-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> 1. Academic & Personal Information
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                                <input type="text" id="inp-name" value="Alex Morgan" required class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Register Number</label>
+                                <input type="text" id="inp-reg" value="713521104088" required class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+                                <select id="inp-dept" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option value="Computer Science & Eng">Computer Science & Eng</option>
+                                    <option value="Information Tech">Information Tech</option>
+                                    <option value="Artificial Intelligence">Artificial Intelligence & DS</option>
+                                    <option value="Electronics & Comm">Electronics & Comm</option>
+                                    <option value="Mechanical Eng">Mechanical Eng</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">CGPA (0 - 10.0)</label>
+                                <input type="number" id="inp-cgpa" step="0.1" min="0" max="10" value="8.4" required class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills Matrix -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-blue-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-code"></i> 2. Technical & Core Competencies (Scale 1 - 10)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Data Structures & Algo (DSA)</span>
+                                    <span id="val-dsa" class="text-blue-600 font-bold">7 / 10</span>
+                                </div>
+                                <input type="range" id="inp-dsa" min="1" max="10" value="7" oninput="document.getElementById('val-dsa').innerText = this.value + ' / 10'" class="w-full accent-blue-600">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>SQL & Databases</span>
+                                    <span id="val-sql" class="text-blue-600 font-bold">8 / 10</span>
+                                </div>
+                                <input type="range" id="inp-sql" min="1" max="10" value="8" oninput="document.getElementById('val-sql').innerText = this.value + ' / 10'" class="w-full accent-blue-600">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Web Development</span>
+                                    <span id="val-web" class="text-blue-600 font-bold">8 / 10</span>
+                                </div>
+                                <input type="range" id="inp-web" min="1" max="10" value="8" oninput="document.getElementById('val-web').innerText = this.value + ' / 10'" class="w-full accent-blue-600">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Python Proficiency</span>
+                                    <span id="val-py" class="text-blue-600 font-bold">8 / 10</span>
+                                </div>
+                                <input type="range" id="inp-py" min="1" max="10" value="8" oninput="document.getElementById('val-py').innerText = this.value + ' / 10'" class="w-full accent-blue-600">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Java / OOP Skills</span>
+                                    <span id="val-java" class="text-blue-600 font-bold">6 / 10</span>
+                                </div>
+                                <input type="range" id="inp-java" min="1" max="10" value="6" oninput="document.getElementById('val-java').innerText = this.value + ' / 10'" class="w-full accent-blue-600">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Aptitude & Problem Solving</span>
+                                    <span id="val-apt" class="text-blue-600 font-bold">85 / 100</span>
+                                </div>
+                                <input type="range" id="inp-apt" min="20" max="100" value="85" oninput="document.getElementById('val-apt').innerText = this.value + ' / 100'" class="w-full accent-blue-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience & Profile Metrics -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-blue-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase"></i> 3. Projects, Internships & Backlogs
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Communication Skill (1-10)</label>
+                                <input type="number" id="inp-comm" min="1" max="10" value="8" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Completed Projects</label>
+                                <input type="number" id="inp-projects" min="0" max="10" value="3" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Certifications Count</label>
+                                <input type="number" id="inp-certs" min="0" max="10" value="2" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Internship Months</label>
+                                <input type="number" id="inp-intern" min="0" max="24" value="3" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">History of Backlogs</label>
+                                <input type="number" id="inp-backlogs" min="0" max="10" value="0" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">ML Classifier Model</label>
+                                <select id="inp-model" class="w-full text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option value="Random Forest">Random Forest (Recommended)</option>
+                                    <option value="Logistic Regression">Logistic Regression</option>
+                                    <option value="Decision Tree">Decision Tree</option>
+                                    <option value="K-Nearest Neighbors">K-Nearest Neighbors (KNN)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex justify-end gap-3">
+                        <button type="reset" class="px-4 py-2 border border-slate-300 rounded-md text-slate-600 text-sm hover:bg-slate-50 font-medium">Reset</button>
+                        <button type="submit" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-bold shadow flex items-center gap-2">
+                            <i class="fa-solid fa-calculator"></i> Run AI Prediction & Save Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: SKILL GAP & CAREERS ================= -->
+        <section id="tab-skills-careers" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Skill Gap Analysis & Career Recommendations</h2>
+                        <p class="text-xs text-slate-500">Select a target industry role to compare your current skill levels against industry standard benchmarks.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-slate-600">Target Role:</label>
+                        <select id="target-role-select" onchange="renderSkillGap()" class="text-sm p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500 font-semibold text-blue-700">
+                            <option value="fullstack">Full Stack Developer</option>
+                            <option value="java_dev">Java Backend Engineer</option>
+                            <option value="python_dev">Python / Django Developer</option>
+                            <option value="data_analyst">Data Analyst / ML Engineer</option>
+                            <option value="qa_eng">QA / Software Testing Engineer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Career Compatibility Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" id="career-compat-grid">
+                    <!-- Dynamic rendering -->
+                </div>
+
+                <!-- Skill Gap Detailed Table -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-blue-600"></i> Competency Benchmark Checklist for Selected Role
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                                    <th class="p-3">Skill Category</th>
+                                    <th class="p-3">Required Standard</th>
+                                    <th class="p-3">Your Rating</th>
+                                    <th class="p-3">Gap Status</th>
+                                    <th class="p-3">Actionable Guidance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="skill-gap-tbody" class="divide-y divide-slate-200">
+                                <!-- Dynamic rendering -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: COMPANY ELIGIBILITY ================= -->
+        <section id="tab-companies" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Company Eligibility & Campus Recruitment Matrix</h2>
+                    <p class="text-xs text-slate-500">Evaluates CGPA, backlog thresholds, and skill criteria against real campus placement requirements.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="company-cards-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: 30-DAY ROADMAP ================= -->
+        <section id="tab-roadmap" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Personalized 30-Day Placement Preparation Roadmap</h2>
+                        <p class="text-xs text-slate-500">Automated 4-week structured schedule prioritized based on your lowest skill ratings.</p>
+                    </div>
+                    <button onclick="window.print()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-print"></i> Export Plan (PDF)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="roadmap-weeks-container">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: ATS RESUME ANALYZER ================= -->
+        <section id="tab-resume" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">AI ATS Resume Content Analyzer</h2>
+                    <p class="text-xs text-slate-500">Paste your resume content or raw text below to test against industry ATS parser algorithms.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left: Input Area -->
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Paste Resume Plaintext / Key Summary</label>
+                        <textarea id="resume-text-input" rows="12" class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none font-mono" placeholder="Paste your resume text here (e.g. Profile summary, Technical Skills, Projects, Education)...">Alex Morgan
+Computer Science Student | CGPA: 8.4
+Email: alex.morgan@college.edu | Phone: +1 555-0199
+
+SUMMARY:
+Highly motivated CS undergraduate experienced in Python, Data Structures, SQL, and Web Development. Built full-stack web applications using REST APIs and MySQL.
+
+TECHNICAL SKILLS:
+- Languages: Python, Java, JavaScript, C++
+- Web: HTML5, CSS3, Tailwind CSS, Node.js
+- Databases: MySQL, PostgreSQL
+- Concepts: Data Structures, Algorithms, OOP, Database Systems
+
+PROJECTS:
+1. Placement Readiness Portal: Developed Python Flask web app with Scikit-learn ML models.
+2. E-Commerce API Service: Built microservices using Node.js and SQL database.
+
+EDUCATION:
+Bachelor of Engineering in Computer Science (2021-2025) - CGPA: 8.4</textarea>
+
+                        <button onclick="analyzeResumeText()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow text-sm flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Resume Content
+                        </button>
+                    </div>
+
+                    <!-- Right: Analysis Output -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-4">
+                                <h3 class="font-bold text-slate-800">ATS Audit Report</h3>
+                                <div class="text-right">
+                                    <span class="text-2xl font-extrabold text-indigo-600" id="ats-score-display">78 / 100</span>
+                                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Overall Compatibility</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-700 uppercase mb-2">Detected Essential Sections:</h4>
+                                    <div class="flex flex-wrap gap-2" id="resume-sections-tags">
+                                        <!-- JS populates tags -->
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-700 uppercase mb-2">Found Technical Keywords:</h4>
+                                    <div class="flex flex-wrap gap-1.5" id="resume-found-keywords">
+                                        <!-- JS populates -->
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-bold font-amber-700 uppercase mb-2 text-amber-800">Missing High-Impact Keywords:</h4>
+                                    <div class="flex flex-wrap gap-1.5" id="resume-missing-keywords">
+                                        <!-- JS populates -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-3 border-t border-slate-200 bg-white p-3 rounded-lg">
+                            <h4 class="text-xs font-bold text-slate-800 mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i> Actionable Improvement Tip
+                            </h4>
+                            <p class="text-xs text-slate-600" id="resume-action-tip">
+                                Quantify your project achievements using metrics (e.g. "Improved API query latency by 35%").
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 7: ADMIN & ML RETRAINING ================= -->
+        <section id="tab-admin" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Admin Control Center & ML Model Retrainer</h2>
+                        <p class="text-xs text-slate-500">Upload historical dataset CSV files, retrain ML algorithms, and compare model benchmark metrics.</p>
+                    </div>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">Admin Authenticated</span>
+                </div>
+
+                <!-- ML Models Comparison Table -->
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800 text-sm">Machine Learning Algorithm Performance Benchmark</h3>
+                        <button onclick="triggerRetrainML()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded shadow flex items-center gap-1">
+                            <i class="fa-solid fa-arrows-rotate"></i> Retrain All ML Models
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                                    <th class="p-3">Algorithm</th>
+                                    <th class="p-3">Accuracy Score</th>
+                                    <th class="p-3">Precision</th>
+                                    <th class="p-3">Recall</th>
+                                    <th class="p-3">F1 Score</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-xs">
+                                <tr class="bg-blue-50/50">
+                                    <td class="p-3 font-bold text-blue-900">Random Forest Classifier</td>
+                                    <td class="p-3 font-bold text-emerald-600">92.4%</td>
+                                    <td class="p-3">0.91</td>
+                                    <td class="p-3">0.93</td>
+                                    <td class="p-3">0.92</td>
+                                    <td class="p-3"><span class="bg-blue-600 text-white px-2 py-0.5 rounded-full font-bold">ACTIVE MODEL</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">Logistic Regression</td>
+                                    <td class="p-3 font-semibold">86.1%</td>
+                                    <td class="p-3">0.85</td>
+                                    <td class="p-3">0.87</td>
+                                    <td class="p-3">0.86</td>
+                                    <td class="p-3"><span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">STANDBY</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">Decision Tree Classifier</td>
+                                    <td class="p-3 font-semibold">84.8%</td>
+                                    <td class="p-3">0.83</td>
+                                    <td class="p-3">0.86</td>
+                                    <td class="p-3">0.84</td>
+                                    <td class="p-3"><span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">STANDBY</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-800">K-Nearest Neighbors (KNN)</td>
+                                    <td class="p-3 font-semibold">81.5%</td>
+                                    <td class="p-3">0.80</td>
+                                    <td class="p-3">0.82</td>
+                                    <td class="p-3">0.81</td>
+                                    <td class="p-3"><span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">STANDBY</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Analytics Charts -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 rounded-xl p-4">
+                        <h4 class="font-bold text-slate-800 text-xs uppercase mb-3">Department-wise Placement Ratio (%)</h4>
+                        <div class="h-56">
+                            <canvas id="deptPlacementChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-xl p-4">
+                        <h4 class="font-bold text-slate-800 text-xs uppercase mb-3">CGPA Bucket vs Placement Probability</h4>
+                        <div class="h-56">
+                            <canvas id="cgpaPlacementChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 8: FLASK & PYTHON CODEBASE ================= -->
+        <section id="tab-codebase" class="hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Complete Source Code Exporter & Architecture</h2>
+                        <p class="text-xs text-slate-500">Copy or export the production-ready Python Flask backend code, Scikit-learn ML pipeline script, and MySQL Schema.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyCurrentCode()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded flex items-center gap-1">
+                            <i class="fa-solid fa-copy"></i> Copy Active File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Switcher Tabs -->
+                <div class="flex space-x-2 border-b border-slate-200 pb-2 mb-4 text-xs font-semibold">
+                    <button onclick="showCode('app')" id="code-btn-app" class="px-3 py-1.5 rounded bg-slate-900 text-white">app.py (Flask Server)</button>
+                    <button onclick="showCode('train')" id="code-btn-train" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">train_model.py (ML Pipeline)</button>
+                    <button onclick="showCode('schema')" id="code-btn-schema" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">schema.sql (MySQL Database)</button>
+                    <button onclick="showCode('readme')" id="code-btn-readme" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">README.md (Setup Guide)</button>
+                </div>
+
+                <!-- Code Container -->
+                <div class="relative">
+                    <pre class="code-block p-4 rounded-xl text-xs overflow-x-auto max-h-[500px] leading-relaxed" id="code-viewer-content"></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-bold text-slate-200">AI Placement Readiness & Career Guidance System</p>
+                <p class="text-slate-500 mt-0.5">Engineered with Python 3, Scikit-learn, Flask, MySQL & Bootstrap 5 / Tailwind</p>
+            </div>
+            <div class="flex space-x-4">
+                <span class="text-slate-500">© 2026 Academic Placement Cell</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Global State Store
+        let studentProfile = {
+            name: "Alex Morgan",
+            regNo: "713521104088",
+            dept: "Computer Science & Eng",
+            cgpa: 8.4,
+            dsa: 7,
+            sql: 8,
+            web: 8,
+            python: 8,
+            java: 6,
+            comm: 8,
+            aptitude: 85,
+            projects: 3,
+            certs: 2,
+            internship: 3,
+            backlogs: 0,
+            model: "Random Forest"
+        };
+
+        let calculatedResult = {
+            probability: 84.5,
+            score: 82,
+            confidence: "High",
+            eligibleCompaniesCount: 6
+        };
+
+        // Charts handles
+        let radarChartInstance = null;
+        let deptChartInstance = null;
+        let cgpaChartInstance = null;
+
+        // Code snippets database
+        const codeSnippets = {
+            app: `"""
+===================================================================
+AI-POWERED PLACEMENT READINESS & CAREER GUIDANCE SYSTEM
+Backend Framework: Flask (Python 3.10+)
+===================================================================
+"""
+
+from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
+from flask_sqlalchemy import SQLAlchemy
+import joblib
+import numpy as np
+import os
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'placement_secret_key_2026'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:password@localhost/placement_db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+# Load Trained Scikit-Learn Model
+MODEL_PATH = os.path.join('model', 'placement_model.pkl')
+try:
+    ml_model = joblib.load(MODEL_PATH)
+    print("Successfully loaded trained Machine Learning model.")
+except Exception as e:
+    ml_model = None
+    print("Warning: ML model pickle file not found. Train model first.")
+
+# API Endpoint: Predict Placement
+@app.route('/api/predict', methods=['POST'])
+def predict_placement():
+    data = request.json
+    
+    # Feature Vector
+    features = np.array([[
+        float(data.get('cgpa', 0)),
+        int(data.get('dsa', 0)),
+        int(data.get('sql', 0)),
+        int(data.get('web', 0)),
+        int(data.get('python', 0)),
+        int(data.get('java', 0)),
+        int(data.get('aptitude', 0)),
+        int(data.get('comm', 0)),
+        int(data.get('projects', 0)),
+        int(data.get('internship', 0)),
+        int(data.get('backlogs', 0))
+    ]])
+    
+    if ml_model:
+        prob = ml_model.predict_proba(features)[0][1] * 100
+    else:
+        # Fallback Algorithmic Scoring Formula
+        raw_score = (features[0][0]*10) + (features[0][1]*5) + (features[0][6]*0.4) - (features[0][10]*15)
+        prob = min(max(raw_score, 10.0), 98.0)
+        
+    readiness_score = int(prob * 0.9 + 5)
+    
+    return jsonify({
+        'status': 'success',
+        'placement_probability': round(prob, 2),
+        'readiness_score': readiness_score,
+        'confidence_level': 'High' if prob > 70 else 'Moderate'
+    })
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)`,
+
+            train: `"""
+===================================================================
+MACHINE LEARNING MODEL TRAINING PIPELINE (train_model.py)
+Compares: Logistic Regression, Decision Tree, Random Forest, KNN
+===================================================================
+"""
+
+import pandas as pd
+import numpy as np
+import joblib
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+def train_and_export_models():
+    # 1. Load Student Placement Dataset
+    df = pd.read_csv('dataset/placement_data.csv')
+    
+    # Features & Target
+    X = df[['cgpa', 'dsa', 'sql', 'web', 'python', 'java', 'aptitude', 'comm', 'projects', 'internship', 'backlogs']]
+    y = df['placed']
+    
+    # 2. Train-Test Split
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    
+    # 3. Model Evaluation Comparison
+    models = {
+        'Random Forest': RandomForestClassifier(n_estimators=100, random_state=42),
+        'Logistic Regression': LogisticRegression(),
+        'Decision Tree': DecisionTreeClassifier(random_state=42),
+        'KNN': KNeighborsClassifier(n_neighbors=5)
+    }
+    
+    best_accuracy = 0
+    best_model = None
+    best_name = ""
+    
+    print("--- Model Benchmarks ---")
+    for name, model in models.items():
+        model.fit(X_train, y_train)
+        preds = model.predict(X_test)
+        acc = accuracy_score(y_test, preds)
+        print(f"{name} Accuracy: {acc * 100:.2f}%")
+        
+        if acc > best_accuracy:
+            best_accuracy = acc
+            best_model = model
+            best_name = name
+            
+    print(f"\\nBest Model Selected: {best_name} ({best_accuracy*100:.2f}% Accuracy)")
+    
+    # 4. Save Model Pickle
+    joblib.dump(best_model, 'model/placement_model.pkl')
+    print("Model saved to model/placement_model.pkl successfully!")
+
+if __name__ == '__main__':
+    train_and_export_models()`,
+
+            schema: `-- ===================================================================
+-- DATABASE SCHEMA: placement_db (MySQL)
+-- ===================================================================
+
+CREATE DATABASE IF NOT EXISTS placement_db;
+USE placement_db;
+
+-- 1. Students Table
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    register_no VARCHAR(50) UNIQUE NOT NULL,
+    department VARCHAR(100) NOT NULL,
+    cgpa DECIMAL(3,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Student Technical Skills
+CREATE TABLE IF NOT EXISTS student_skills (
+    skill_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    dsa_score INT DEFAULT 0,
+    sql_score INT DEFAULT 0,
+    web_score INT DEFAULT 0,
+    python_score INT DEFAULT 0,
+    java_score INT DEFAULT 0,
+    aptitude_score INT DEFAULT 0,
+    comm_score INT DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
+);
+
+-- 3. Academic & Internship Details
+CREATE TABLE IF NOT EXISTS academic_details (
+    detail_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    projects_count INT DEFAULT 0,
+    certifications_count INT DEFAULT 0,
+    internship_months INT DEFAULT 0,
+    backlog_count INT DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
+);
+
+-- 4. Companies Criteria Table
+CREATE TABLE IF NOT EXISTS companies (
+    company_id INT AUTO_INCREMENT PRIMARY KEY,
+    company_name VARCHAR(100) NOT NULL,
+    min_cgpa DECIMAL(3,2) NOT NULL,
+    max_backlogs INT DEFAULT 0,
+    required_skills VARCHAR(255) NOT NULL,
+    package_lpa DECIMAL(4,2)
+);
+
+-- Insert Default Companies
+INSERT INTO companies (company_name, min_cgpa, max_backlogs, required_skills, package_lpa) VALUES
+('Zoho Corporation', 7.0, 0, 'DSA, Java, SQL, Problem Solving', 8.5),
+('TCS NQT', 6.0, 1, 'Aptitude, Python, Basic Coding', 4.0),
+('Infosys', 6.5, 0, 'Java/Python, SQL, Communication', 4.5),
+('Accenture', 6.5, 1, 'Web Tech, SQL, Verbal Ability', 4.8),
+('Capgemini', 6.0, 0, 'Aptitude, Data Structures', 4.2);`,
+
+            readme: `# AI-Powered Placement Readiness & Career Guidance System
+
+An end-to-end Machine Learning web application designed to help engineering students evaluate placement probability, identify skill bottlenecks, and receive personalized career roadmaps.
+
+## Features
+- **ML Placement Predictor**: Evaluates student profiles using Random Forest, Logistic Regression, and Decision Trees.
+- **Skill Gap Analysis**: Compares current skills against real job descriptions.
+- **ATS Resume Analyzer**: Parses resumes for key industry terminology.
+- **30-Day Preparation Roadmap**: Generates weekly study modules.
+
+## Tech Stack
+- **Frontend**: HTML5, Tailwind CSS, JavaScript, Chart.js
+- **Backend**: Python 3.10+, Flask
+- **Machine Learning**: Scikit-Learn, Pandas, NumPy, Joblib
+- **Database**: MySQL
+
+## Setup Instructions
+
+1. **Clone the Repository**
+   \`\`\`bash
+   git clone https://github.com/your-repo/placement-guidance-system.git
+   cd placement-guidance-system
+   \`\`\`
+
+2. **Create & Activate Virtual Environment**
+   \`\`\`bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\\Scripts\\activate
+   \`\`\`
+
+3. **Install Dependencies**
+   \`\`\`bash
+   pip install flask sqlalchemy pymysql pandas scikit-learn joblib
+   \`\`\`
+
+4. **Import Database Schema**
+   Import \`schema.sql\` into your MySQL server instance.
+
+5. **Train Model & Start Server**
+   \`\`\`bash
+   python train_model.py
+   python app.py
+   \`\`\`
+   Access dashboard at: \`http://127.0.0.1:5000\``
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRadarChart();
+            renderFeatureProgress();
+            renderSkillGap();
+            renderCompanies();
+            renderRoadmap();
+            analyzeResumeText();
+            initAdminCharts();
+            showCode('app');
+        });
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            const tabs = ['dashboard', 'student-form', 'skills-careers', 'companies', 'roadmap', 'resume', 'admin', 'codebase'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    if (btn) {
+                        btn.classList.add('bg-slate-800', 'text-blue-400');
+                        btn.classList.remove('text-slate-300');
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    if (btn) {
+                        btn.classList.remove('bg-slate-800', 'text-blue-400');
+                        btn.classList.add('text-slate-300');
+                    }
+                }
+            });
+        }
+
+        // Form Sample Data Loader
+        function loadSampleData() {
+            document.getElementById('inp-name').value = "Alex Morgan";
+            document.getElementById('inp-cgpa').value = "8.8";
+            document.getElementById('inp-dsa').value = "8";
+            document.getElementById('inp-sql').value = "9";
+            document.getElementById('inp-web').value = "9";
+            document.getElementById('inp-py').value = "9";
+            document.getElementById('inp-java').value = "7";
+            document.getElementById('inp-comm').value = "9";
+            document.getElementById('inp-apt').value = "90";
+            document.getElementById('inp-projects').value = "4";
+            document.getElementById('inp-certs').value = "3";
+            document.getElementById('inp-intern').value = "6";
+            document.getElementById('inp-backlogs').value = "0";
+            
+            // Sync labels
+            document.getElementById('val-dsa').innerText = "8 / 10";
+            document.getElementById('val-sql').innerText = "9 / 10";
+            document.getElementById('val-web').innerText = "9 / 10";
+            document.getElementById('val-py').innerText = "9 / 10";
+            document.getElementById('val-java').innerText = "7 / 10";
+            document.getElementById('val-apt').innerText = "90 / 100";
+        }
+
+        // Calculate Placement Engine (Simulated ML Model Execution)
+        function calculatePlacement(e) {
+            e.preventDefault();
+            
+            // Read Form Values
+            studentProfile.name = document.getElementById('inp-name').value;
+            studentProfile.cgpa = parseFloat(document.getElementById('inp-cgpa').value);
+            studentProfile.dsa = parseInt(document.getElementById('inp-dsa').value);
+            studentProfile.sql = parseInt(document.getElementById('inp-sql').value);
+            studentProfile.web = parseInt(document.getElementById('inp-web').value);
+            studentProfile.python = parseInt(document.getElementById('inp-py').value);
+            studentProfile.java = parseInt(document.getElementById('inp-java').value);
+            studentProfile.aptitude = parseInt(document.getElementById('inp-apt').value);
+            studentProfile.comm = parseInt(document.getElementById('inp-comm').value);
+            studentProfile.projects = parseInt(document.getElementById('inp-projects').value);
+            studentProfile.certs = parseInt(document.getElementById('inp-certs').value);
+            studentProfile.internship = parseInt(document.getElementById('inp-intern').value);
+            studentProfile.backlogs = parseInt(document.getElementById('inp-backlogs').value);
+            studentProfile.model = document.getElementById('inp-model').value;
+
+            // Algorithmic ML Simulation Scoring
+            let rawScore = (studentProfile.cgpa * 4.5) + 
+                           (studentProfile.dsa * 2.2) + 
+                           (studentProfile.sql * 1.5) + 
+                           (studentProfile.aptitude * 0.25) + 
+                           (studentProfile.projects * 2.0) + 
+                           (studentProfile.internship * 1.2) - 
+                           (studentProfile.backlogs * 12.0);
+
+            let probability = Math.min(Math.max(rawScore, 12.0), 97.5);
+            let readinessScore = Math.round(probability * 0.9 + 4);
+
+            calculatedResult.probability = parseFloat(probability.toFixed(1));
+            calculatedResult.score = readinessScore;
+
+            // Update UI Displays
+            document.getElementById('dash-prob-text').innerText = `${calculatedResult.probability}%`;
+            document.getElementById('dash-score-text').innerText = `${calculatedResult.score} / 100`;
+            document.getElementById('dash-model-used').innerText = studentProfile.model;
+            document.getElementById('user-badge').innerHTML = `<i class="fa-solid fa-circle text-emerald-400 text-[10px]"></i> Active Student: <strong class="text-white">${studentProfile.name}</strong>`;
+
+            // Refresh Dependent Modules
+            renderRadarChart();
+            renderFeatureProgress();
+            renderSkillGap();
+            renderCompanies();
+            renderRoadmap();
+
+            alert(`Placement Prediction Updated Successfully!\nSelected Model: ${studentProfile.model}\nCalculated Placement Probability: ${calculatedResult.probability}%`);
+            switchTab('dashboard');
+        }
+
+        // Radar Chart Rendering
+        function renderRadarChart() {
+            const ctx = document.getElementById('skillRadarChart').getContext('2d');
+            if (radarChartInstance) radarChartInstance.destroy();
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['DSA', 'SQL', 'Web Dev', 'Python', 'Java', 'Aptitude'],
+                    datasets: [{
+                        label: 'Student Rating',
+                        data: [studentProfile.dsa, studentProfile.sql, studentProfile.web, studentProfile.python, studentProfile.java, studentProfile.aptitude / 10],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: '#2563eb',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#1d4ed8'
+                    }, {
+                        label: 'Tier 1 Benchmark',
+                        data: [8, 8, 7, 8, 7, 8],
+                        backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                        borderColor: '#94a3b8',
+                        borderWidth: 1,
+                        borderDash: [4, 4]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                }
+            });
+        }
+
+        // Feature Progress Analysis
+        function renderFeatureProgress() {
+            const container = document.getElementById('feature-progress-bars');
+            const items = [
+                { label: 'Academic Performance (CGPA ' + studentProfile.cgpa + ')', val: (studentProfile.cgpa / 10) * 100, color: 'bg-blue-600' },
+                { label: 'Data Structures & Algo (' + studentProfile.dsa + '/10)', val: studentProfile.dsa * 10, color: 'bg-indigo-600' },
+                { label: 'Aptitude & Logical Reasoning (' + studentProfile.aptitude + '%)', val: studentProfile.aptitude, color: 'bg-emerald-600' },
+                { label: 'Practical Experience (' + studentProfile.projects + ' Projects, ' + studentProfile.internship + 'm Intern)', val: Math.min((studentProfile.projects * 20) + (studentProfile.internship * 10), 100), color: 'bg-purple-600' },
+                { label: 'Backlog Penalty Impact (' + studentProfile.backlogs + ' Backlogs)', val: Math.max(100 - (studentProfile.backlogs * 30), 0), color: studentProfile.backlogs > 0 ? 'bg-rose-600' : 'bg-slate-400' }
+            ];
+
+            container.innerHTML = items.map(item => `
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1 text-slate-700">
+                        <span>${item.label}</span>
+                        <span>${Math.round(item.val)}% Score</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div class="${item.color} h-2 rounded-full transition-all duration-500" style="width: ${item.val}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Skill Gap Engine & Career Paths
+        const roleRequirements = {
+            fullstack: {
+                title: 'Full Stack Developer',
+                compat: 88,
+                skills: [
+                    { name: 'Data Structures & Algo', req: 8, key: 'dsa', tip: 'Practice LeetCode medium array & graph problems' },
+                    { name: 'SQL & Database Design', req: 8, key: 'sql', tip: 'Master SQL joins, indexing and query optimization' },
+                    { name: 'Web Dev (HTML/CSS/JS)', req: 8, key: 'web', tip: 'Build REST APIs and single-page apps' },
+                    { name: 'Backend Programming', req: 7, key: 'python', tip: 'Learn Django or Node.js microservices' }
+                ]
+            },
+            java_dev: {
+                title: 'Java Backend Engineer',
+                compat: 72,
+                skills: [
+                    { name: 'Java & OOP Principles', req: 8, key: 'java', tip: 'Study Spring Boot framework and multithreading' },
+                    { name: 'Data Structures & Algo', req: 8, key: 'dsa', tip: 'Focus on Java Collections Framework' },
+                    { name: 'SQL Databases', req: 7, key: 'sql', tip: 'Practice relational mapping and ORMs' }
+                ]
+            },
+            python_dev: {
+                title: 'Python / Django Developer',
+                compat: 92,
+                skills: [
+                    { name: 'Python Core & Advanced', req: 8, key: 'python', tip: 'Learn decorators, generators and async code' },
+                    { name: 'SQL Databases', req: 7, key: 'sql', tip: 'Work with PostgreSQL & ORM tools' },
+                    { name: 'Web Frameworks', req: 7, key: 'web', tip: 'Build REST APIs with FastAPI or Django' }
+                ]
+            },
+            data_analyst: {
+                title: 'Data Analyst / ML Engineer',
+                compat: 85,
+                skills: [
+                    { name: 'Python & Pandas', req: 9, key: 'python', tip: 'Master NumPy, Pandas & Data Wrangling' },
+                    { name: 'SQL Data Extraction', req: 8, key: 'sql', tip: 'Learn window functions and aggregation' },
+                    { name: 'Aptitude & Statistics', req: 8, key: 'aptitude', tip: 'Study probability and regression modeling' }
+                ]
+            },
+            qa_eng: {
+                title: 'QA & Testing Engineer',
+                compat: 95,
+                skills: [
+                    { name: 'Programming Basics', req: 6, key: 'python', tip: 'Learn Selenium automation scripts' },
+                    { name: 'SQL Queries', req: 6, key: 'sql', tip: 'Practice database validation checks' },
+                    { name: 'Aptitude & Logic', req: 7, key: 'aptitude', tip: 'Focus on test scenario logic' }
+                ]
+            }
+        };
+
+        function renderSkillGap() {
+            const roleKey = document.getElementById('target-role-select').value;
+            const roleData = roleRequirements[roleKey];
+
+            // Render Career Compatibility Cards
+            const compatGrid = document.getElementById('career-compat-grid');
+            const rolesKeys = Object.keys(roleRequirements);
+            compatGrid.innerHTML = rolesKeys.slice(0, 3).map(k => {
+                const r = roleRequirements[k];
+                return `
+                    <div class="border ${k === roleKey ? 'border-blue-500 bg-blue-50/30' : 'border-slate-200'} rounded-xl p-4 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-slate-800 text-sm">${r.title}</h4>
+                            <span class="text-xs px-2 py-0.5 rounded-full font-bold ${r.compat >= 85 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.compat}% Match</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Industry standard fit based on your technical evaluation ratings.</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Table
+            const tbody = document.getElementById('skill-gap-tbody');
+            tbody.innerHTML = roleData.skills.map(s => {
+                let currentVal = studentProfile[s.key];
+                if (s.key === 'aptitude') currentVal = studentProfile.aptitude / 10;
+                
+                const gap = currentVal - s.req;
+                let statusBadge = '';
+                if (gap >= 0) {
+                    statusBadge = '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded">✓ Competent</span>';
+                } else if (gap >= -1) {
+                    statusBadge = '<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded">⚠ Moderate Gap</span>';
+                } else {
+                    statusBadge = '<span class="bg-rose-100 text-rose-800 text-[11px] font-bold px-2 py-0.5 rounded">✗ High Priority Gap</span>';
+                }
+
+                return `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-800">${s.name}</td>
+                        <td class="p-3 font-semibold text-slate-600">${s.req} / 10</td>
+                        <td class="p-3 font-bold text-blue-700">${currentVal} / 10</td>
+                        <td class="p-3">${statusBadge}</td>
+                        <td class="p-3 text-xs text-slate-600">${s.tip}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Company Eligibility Checker
+        const companyList = [
+            { name: 'Zoho Corporation', minCgpa: 7.0, maxBacklogs: 0, reqSkill: 'Java, DSA, SQL', package: '8.5 LPA' },
+            { name: 'TCS NQT', minCgpa: 6.0, maxBacklogs: 1, reqSkill: 'Aptitude, Python', package: '4.0 LPA' },
+            { name: 'Infosys', minCgpa: 6.5, maxBacklogs: 0, reqSkill: 'Python, Web Basics', package: '4.5 LPA' },
+            { name: 'Accenture', minCgpa: 6.5, maxBacklogs: 1, reqSkill: 'SQL, Verbal Skills', package: '4.8 LPA' },
+            { name: 'Wipro', minCgpa: 6.0, maxBacklogs: 1, reqSkill: 'Aptitude, Coding', package: '3.8 LPA' },
+            { name: 'Cognizant (CTS)', minCgpa: 6.5, maxBacklogs: 0, reqSkill: 'Java, Web Tech', package: '4.2 LPA' },
+            { name: 'HCL Technologies', minCgpa: 6.0, maxBacklogs: 2, reqSkill: 'Python, SQL', package: '3.6 LPA' },
+            { name: 'Capgemini', minCgpa: 6.0, maxBacklogs: 0, reqSkill: 'Data Structures', package: '4.2 LPA' }
+        ];
+
+        function renderCompanies() {
+            const grid = document.getElementById('company-cards-grid');
+            let eligibleCount = 0;
+
+            grid.innerHTML = companyList.map(c => {
+                const cgpaEligible = studentProfile.cgpa >= c.minCgpa;
+                const backlogEligible = studentProfile.backlogs <= c.maxBacklogs;
+                const isEligible = cgpaEligible && backlogEligible;
+
+                if (isEligible) eligibleCount++;
+
+                return `
+                    <div class="border ${isEligible ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/20'} rounded-xl p-4 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-slate-800">${c.name}</h4>
+                                <span class="text-xs bg-slate-100 font-semibold px-2 py-0.5 rounded text-slate-600">${c.package}</span>
+                            </div>
+
+                            <div class="space-y-1.5 text-xs text-slate-600 mt-3">
+                                <div class="flex justify-between">
+                                    <span>Cutoff CGPA:</span>
+                                    <strong class="${cgpaEligible ? 'text-emerald-700' : 'text-rose-600'}">${c.minCgpa}</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Max Backlogs:</span>
+                                    <strong class="${backlogEligible ? 'text-emerald-700' : 'text-rose-600'}">${c.maxBacklogs}</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Core Skills:</span>
+                                    <strong class="text-slate-800">${c.reqSkill}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-xs font-bold ${isEligible ? 'text-emerald-600' : 'text-rose-600'} flex items-center gap-1">
+                                <i class="fa-solid ${isEligible ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                                ${isEligible ? 'ELIGIBLE' : 'INELIGIBLE'}
+                            </span>
+                            <span class="text-[11px] text-slate-400">Match: ${isEligible ? 'High' : 'Low'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('dash-company-count').innerText = `${eligibleCount} / ${companyList.length}`;
+        }
+
+        // 30-Day Personalized Roadmap Generator
+        function renderRoadmap() {
+            const container = document.getElementById('roadmap-weeks-container');
+            
+            // Determine focus areas based on lowest scores
+            const skillsArr = [
+                { name: 'DSA & Algorithmic Logic', val: studentProfile.dsa },
+                { name: 'SQL & Query Optimization', val: studentProfile.sql },
+                { name: 'Web Dev & APIs', val: studentProfile.web },
+                { name: 'Java / OOP Concepts', val: studentProfile.java },
+                { name: 'Python Core', val: studentProfile.python }
+            ];
+            skillsArr.sort((a, b) => a.val - b.val);
+
+            const lowest1 = skillsArr[0].name;
+            const lowest2 = skillsArr[1].name;
+
+            container.innerHTML = `
+                <!-- Week 1 -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-blue-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded-md">WEEK 1</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Core Foundations & ${lowest1.split(' ')[0]}</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> Daily 1hr Aptitude & Quantitative Reasoning</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> Intensive revision on ${lowest1}</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> Solve 15 Basic String & Array Problems</li>
+                    </ul>
+                </div>
+
+                <!-- Week 2 -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-indigo-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-600 text-white font-bold text-xs px-2.5 py-1 rounded-md">WEEK 2</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Databases & ${lowest2.split(' ')[0]}</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-indigo-600 mt-0.5"></i> Complex SQL Joins & Subqueries practice</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-indigo-600 mt-0.5"></i> Master Object-Oriented Programming (OOP)</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-indigo-600 mt-0.5"></i> Refactor portfolio projects code</li>
+                    </ul>
+                </div>
+
+                <!-- Week 3 -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-purple-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-purple-600 text-white font-bold text-xs px-2.5 py-1 rounded-md">WEEK 3</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Full Stack Integration</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-purple-600 mt-0.5"></i> Build RESTful API endpoints with Python/Node</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-purple-600 mt-0.5"></i> Solve 10 LeetCode Medium DSA problems</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-purple-600 mt-0.5"></i> ATS Resume Keyword Optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Week 4 -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-emerald-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-emerald-600 text-white font-bold text-xs px-2.5 py-1 rounded-md">WEEK 4</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Mock Interviews & HR</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Conduct 2 Technical Mock Interviews</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Prepare STAR-method behavioral HR answers</li>
+                        <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Final company eligibility review</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // ATS Resume Text Analyzer Engine
+        function analyzeResumeText() {
+            const text = document.getElementById('resume-text-input').value.toLowerCase();
+            
+            const keywords = ['python', 'sql', 'java', 'html', 'css', 'dsa', 'data structures', 'algorithms', 'rest api', 'mysql', 'git', 'react', 'machine learning'];
+            const sections = ['summary', 'skills', 'projects', 'education', 'certifications', 'experience'];
+
+            let foundKw = [];
+            let missingKw = [];
+            let foundSec = [];
+
+            keywords.forEach(kw => {
+                if (text.includes(kw)) foundKw.push(kw);
+                else missingKw.push(kw);
+            });
+
+            sections.forEach(sec => {
+                if (text.includes(sec)) foundSec.push(sec);
+            });
+
+            // Calculate ATS Score
+            let score = Math.round((foundKw.length / keywords.length * 60) + (foundSec.length / sections.length * 40));
+            score = Math.min(Math.max(score, 45), 98);
+
+            document.getElementById('ats-score-display').innerText = `${score} / 100`;
+            document.getElementById('dash-ats-text').innerText = `${score}%`;
+
+            // Populate tags
+            document.getElementById('resume-sections-tags').innerHTML = sections.map(sec => {
+                const has = foundSec.includes(sec);
+                return `<span class="text-xs px-2 py-0.5 rounded font-medium ${has ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${has ? '✓' : '✗'} ${sec.toUpperCase()}</span>`;
+            }).join('');
+
+            document.getElementById('resume-found-keywords').innerHTML = foundKw.map(kw => 
+                `<span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">${kw}</span>`
+            ).join('');
+
+            document.getElementById('resume-missing-keywords').innerHTML = missingKw.slice(0, 5).map(kw => 
+                `<span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">+ ${kw}</span>`
+            ).join('');
+        }
+
+        // Admin Charts Initialization
+        function initAdminCharts() {
+            // Dept Placement Chart
+            const ctx1 = document.getElementById('deptPlacementChart').getContext('2d');
+            deptChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['CSE', 'IT', 'AI & DS', 'ECE', 'MECH'],
+                    datasets: [{
+                        label: 'Placed %',
+                        data: [92, 88, 85, 74, 62],
+                        backgroundColor: '#3b82f6'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // CGPA Bucket Chart
+            const ctx2 = document.getElementById('cgpaPlacementChart').getContext('2d');
+            cgpaChartInstance = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['< 6.0', '6.0-7.0', '7.0-8.0', '8.0-9.0', '9.0+'],
+                    datasets: [{
+                        label: 'Placement Probability (%)',
+                        data: [22, 58, 81, 94, 99],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function triggerRetrainML() {
+            alert("ML Retraining Simulation Triggered!\nIterating through 1,200 student records...\nBest Model Selected: Random Forest Classifier (Accuracy: 92.4%)");
+        }
+
+        // Code Viewer Engine
+        function showCode(fileKey) {
+            document.getElementById('code-viewer-content').innerText = codeSnippets[fileKey];
+            ['app', 'train', 'schema', 'readme'].forEach(k => {
+                const btn = document.getElementById(`code-btn-${k}`);
+                if (k === fileKey) {
+                    btn.className = "px-3 py-1.5 rounded bg-slate-900 text-white font-semibold";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold";
+                }
+            });
+        }
+
+        function copyCurrentCode() {
+            const text = document.getElementById('code-viewer-content').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Source code copied to clipboard!");
+        }
+    </script>
+</body>
+</html>
